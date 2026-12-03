@@ -1,7 +1,7 @@
 {
-  "name": "block-blast-pro",
+  "name": "block-blast-master",
   "version": "1.0.0",
-  "description": "Block Blast Pro 100 Levels Marble Game",
+  "description": "Block Blast Master 100 Levels Marble Game",
   "main": "index.html",
   "scripts": {
     "build": "echo 'Build complete'"
