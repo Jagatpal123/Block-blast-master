@@ -449,40 +449,33 @@
             to { transform: rotate(360deg); }
         }
 
+        /* Start Screen App Logo (logo.png) */
         .logo-wrap {
             position: relative;
             text-align: center;
             margin-bottom: 14px;
             z-index: 2;
             animation: floatLogo 2.8s ease-in-out infinite;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
         }
         @keyframes floatLogo {
             0%, 100% { transform: translateY(0px); }
             50% { transform: translateY(-6px); }
         }
-        .logo-top {
-            font-size: 48px;
-            font-weight: 900;
-            letter-spacing: 2px;
-            line-height: 0.95;
-            background: linear-gradient(180deg, #ffffff 0%, #7dd3fc 48%, #0284c7 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            filter: drop-shadow(0 5px 0 #0c4a6e) drop-shadow(0 12px 20px rgba(14, 165, 233, 0.65));
-        }
-        .logo-mid {
-            font-size: 52px;
-            font-weight: 900;
-            letter-spacing: 2px;
-            line-height: 0.98;
-            background: linear-gradient(180deg, #fef08a 0%, #f59e0b 52%, #b45309 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            filter: drop-shadow(0 5px 0 #78350f) drop-shadow(0 14px 24px rgba(245, 158, 11, 0.6));
+        .app-hero-logo {
+            width: 138px;
+            height: 138px;
+            object-fit: contain;
+            border-radius: 30px;
+            border: 3px solid rgba(255, 255, 255, 0.72);
+            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.65), 0 0 26px rgba(56, 189, 248, 0.45);
+            background: rgba(15, 23, 42, 0.45);
         }
         .logo-badge {
             display: inline-block;
-            margin-top: 6px;
+            margin-top: 8px;
             padding: 3px 16px;
             border-radius: 20px;
             font-size: 12px;
@@ -498,7 +491,7 @@
             color: #cbd5e1;
             text-align: center;
             max-width: 295px;
-            margin-bottom: 26px;
+            margin-bottom: 22px;
             line-height: 1.45;
             z-index: 2;
         }
@@ -506,18 +499,18 @@
             position: relative;
             z-index: 2;
             width: 240px;
-            padding: 16px 24px;
+            padding: 15px 24px;
             border-radius: 24px;
             border: 2px solid #86efac;
             background: linear-gradient(180deg, #4ade80 0%, #16a34a 55%, #15803d 100%);
             box-shadow: 0 7px 0 #14532d, 0 15px 28px rgba(22, 163, 74, 0.55), inset 0 3px 4px rgba(255, 255, 255, 0.65);
             color: #ffffff;
-            font-size: 23px;
+            font-size: 22px;
             font-weight: 900;
             letter-spacing: 1.5px;
             text-shadow: 0 2px 0 #14532d;
             cursor: pointer;
-            margin-bottom: 16px;
+            margin-bottom: 13px;
         }
         .btn-3d-play:active { transform: translateY(5px); box-shadow: 0 2px 0 #14532d; }
         .btn-3d-revive {
@@ -540,7 +533,7 @@
         .btn-3d-shop {
             position: relative;
             z-index: 2;
-            width: 220px;
+            width: 240px;
             padding: 13px 20px;
             border-radius: 20px;
             border: 1.5px solid #93c5fd;
@@ -551,8 +544,32 @@
             font-weight: 900;
             text-shadow: 0 2px 0 #172554;
             cursor: pointer;
+            margin-bottom: 13px;
         }
         .btn-3d-shop:active { transform: translateY(4px); }
+
+        /* Daily +30 Gems Button Below MARBLE SHOP */
+        .btn-3d-daily {
+            position: relative;
+            z-index: 2;
+            width: 240px;
+            padding: 13px 20px;
+            border-radius: 20px;
+            border: 2px solid #fef08a;
+            background: linear-gradient(180deg, #facc15 0%, #ea580c 65%, #b45309 100%);
+            box-shadow: 0 5px 0 #78350f, 0 10px 20px rgba(234, 88, 12, 0.45), inset 0 2px 3px rgba(255, 255, 255, 0.65);
+            color: #ffffff;
+            font-size: 15px;
+            font-weight: 900;
+            text-shadow: 0 2px 0 #78350f;
+            cursor: pointer;
+        }
+        .btn-3d-daily:active { transform: translateY(4px); }
+        .btn-3d-daily.claimed {
+            opacity: 0.72;
+            filter: grayscale(0.25);
+        }
+
         .theme-grid {
             display: flex;
             flex-direction: column;
@@ -797,7 +814,6 @@
             background: radial-gradient(circle at 32% 28%, #60a5fa, #2563eb 75%, #1e3a8a 100%);
             box-shadow: 0 6px 0 #172554, 0 10px 18px rgba(0,0,0,0.55), inset 0 3px 4px rgba(255,255,255,0.55);
         }
-
         .card-box {
             background: linear-gradient(180deg, rgba(30, 41, 59, 0.96), rgba(15, 23, 42, 0.99));
             border: 2px solid rgba(56, 189, 248, 0.45);
@@ -902,32 +918,17 @@
         </button>
     </div>
 
+    <!-- Start Screen with logo.png + PLAY + MARBLE SHOP + DAILY +30 GEMS -->
     <div class="overlay active" id="start-overlay">
         <div class="sunburst"></div>
         <div class="logo-wrap">
-            <div class="logo-top">BLOCK</div>
-            <div class="logo-mid">BLAST</div>
+            <img src="logo.png" alt="Block Blast Master" class="app-hero-logo" onerror="this.style.display='none';">
             <div class="logo-badge">MASTER EDITION</div>
         </div>
         <div class="subtitle">100 लेवल्स के टेढ़े-मेढ़े रास्ते पर आगे बढ़ें! ब्लॉक्स घुमाएं, बॉम्ब ड्रैग करके नीचे या जहाँ चाहें वहाँ ब्लास्ट करें।</div>
         <button class="btn-3d-play" id="play-btn">▶ PLAY</button>
         <button class="btn-3d-shop" id="open-themes-start">🎨 MARBLE SHOP</button>
-    </div>
-
-    <div class="overlay" id="daily-overlay">
-        <div class="sunburst"></div>
-        <div class="card-box victory-card">
-            <div class="victory-stars">🎁 💎 🎁</div>
-            <div class="victory-title">DAILY BONUS!</div>
-            <div class="victory-msg">आज का डेली इनाम तैयार है! अपने जेम्स से <b>BOMB</b>, <b>REVIVE</b> या नई <b>MARBLE THEMES</b> अनलॉक करें।</div>
-            <div class="final-stat">
-                <div>
-                    <div class="mini-stat-lbl">TODAY REWARD</div>
-                    <div style="font-size:32px; font-weight:900; color:#fde047;">+30 💎</div>
-                </div>
-            </div>
-            <button class="btn-3d-play" id="claim-daily-btn" style="width:100%; margin-bottom:0; font-size:19px;">✨ CLAIM +30 GEMS</button>
-        </div>
+        <button class="btn-3d-daily" id="claim-daily-btn">🎁 DAILY +30 GEMS</button>
     </div>
 
     <div class="overlay" id="levels-overlay">
@@ -1322,6 +1323,18 @@
     }
     applyTheme(activeTheme);
 
+    function updateDailyButtonUI() {
+        var btn = document.getElementById('claim-daily-btn');
+        var todayKey = new Date().toISOString().slice(0, 10);
+        if (localStorage.getItem('bb_last_daily') === todayKey) {
+            btn.textContent = '✔ DAILY +30 CLAIMED';
+            btn.classList.add('claimed');
+        } else {
+            btn.textContent = '🎁 DAILY +30 GEMS';
+            btn.classList.remove('claimed');
+        }
+    }
+
     function updateRefreshButtonUI() {
         var btn = document.getElementById('refresh-btn');
         var badge = document.getElementById('refresh-badge');
@@ -1363,6 +1376,7 @@
             badge.classList.remove('show');
         }
         updateRefreshButtonUI();
+        updateDailyButtonUI();
     }
 
     function triggerLevelCompletePopup() {
@@ -2615,22 +2629,19 @@
         });
     }
 
-    function checkDailyBonusPrompt() {
-        var todayKey = new Date().toISOString().slice(0, 10);
-        if (localStorage.getItem('bb_last_daily') !== todayKey) {
-            document.getElementById('daily-overlay').classList.add('active');
-        }
-    }
-
+    // Daily +30 Gems Button Below MARBLE SHOP on Start Screen
     document.getElementById('claim-daily-btn').onclick = function() {
         sfx.init();
         var todayKey = new Date().toISOString().slice(0, 10);
+        if (localStorage.getItem('bb_last_daily') === todayKey) {
+            sfx.invalid();
+            return;
+        }
         localStorage.setItem('bb_last_daily', todayKey);
         gems += 30;
         localStorage.setItem('bb_gems', gems);
         updateHUD();
         sfx.clear(2, 1, '30 Gems Claimed!');
-        document.getElementById('daily-overlay').classList.remove('active');
     };
 
     var sessionStartGems = gems;
@@ -2833,7 +2844,6 @@
 
     updateHUD();
     resize();
-    checkDailyBonusPrompt();
     requestAnimationFrame(render);
 })();
 </script>
