@@ -1,0 +1,17 @@
+{
+  "name": "block-blast-pro",
+  "version": "1.0.0",
+  "description": "Block Blast Pro 100 Levels Marble Game",
+  "main": "index.html",
+  "scripts": {
+    "build": "echo 'Build complete'"
+  },
+  "dependencies": {
+    "@capacitor/android": "^6.0.0",
+    "@capacitor/core": "^6.0.0",
+    "@capacitor-community/admob": "^6.0.0"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^6.0.0"
+  }
+}
