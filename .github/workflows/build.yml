@@ -78,31 +78,35 @@ jobs:
 
     - name: Prepare, Build and Sign Test-Ad APK
       run: |
+        cd "$GITHUB_WORKSPACE"
         cp logo.png android/app/src/main/assets/public/logo.png 2>/dev/null || true
         sed -i 's/ca-app-pub-6302105448775587\/6430829245/ca-app-pub-3940256099942544\/1033173712/g' android/app/src/main/assets/public/index.html || true
         sed -i 's/ca-app-pub-6302105448775587\/7763705179/ca-app-pub-3940256099942544\/5224354917/g' android/app/src/main/assets/public/index.html || true
         sed -i 's/isRelease: true/isRelease: false/g' android/app/src/main/assets/public/index.html || true
 
-        cd android
+        cd "$GITHUB_WORKSPACE/android"
         chmod +x gradlew
         ./gradlew assembleRelease
 
         BUILD_TOOLS_DIR=$(ls -d $ANDROID_HOME/build-tools/* | tail -1)
         $BUILD_TOOLS_DIR/zipalign -v -p 4 app/build/outputs/apk/release/app-release-unsigned.apk app/build/outputs/apk/release/app-aligned.apk
-        $BUILD_TOOLS_DIR/apksigner sign --ks ../release.keystore --ks-key-alias bhakti --ks-pass pass:Jagatpal@2026 --key-pass pass:Jagatpal@2026 --out ../final_outputs/BlockBlastMaster-TestAds.apk app/build/outputs/apk/release/app-aligned.apk
+        $BUILD_TOOLS_DIR/apksigner sign --ks "$GITHUB_WORKSPACE/release.keystore" --ks-key-alias bhakti --ks-pass pass:Jagatpal@2026 --key-pass pass:Jagatpal@2026 --out "$GITHUB_WORKSPACE/final_outputs/BlockBlastMaster-TestAds.apk" app/build/outputs/apk/release/app-aligned.apk
 
     - name: Prepare, Build and Sign Production AAB
       run: |
-        cp ../logo.png app/src/main/assets/public/logo.png 2>/dev/null || true
+        cd "$GITHUB_WORKSPACE"
+        cp logo.png android/app/src/main/assets/public/logo.png 2>/dev/null || true
         sed -i 's/ca-app-pub-3940256099942544\/1033173712/ca-app-pub-6302105448775587\/6430829245/g' android/app/src/main/assets/public/index.html || true
         sed -i 's/ca-app-pub-3940256099942544\/5224354917/ca-app-pub-6302105448775587\/7763705179/g' android/app/src/main/assets/public/index.html || true
         sed -i 's/isRelease: false/isRelease: true/g' android/app/src/main/assets/public/index.html || true
 
+        cd "$GITHUB_WORKSPACE/android"
+        chmod +x gradlew
         ./gradlew clean
         ./gradlew bundleRelease
 
-        jarsigner -verbose -sigalg SHA256withRSA -digestalg SHA-256 -keystore ../release.keystore -storepass Jagatpal@2026 -keypass Jagatpal@2026 app/build/outputs/bundle/release/app-release.aab bhakti
-        cp app/build/outputs/bundle/release/app-release.aab ../final_outputs/BlockBlastMaster-Production-RealAds.aab
+        jarsigner -verbose -sigalg SHA256withRSA -digestalg SHA-256 -keystore "$GITHUB_WORKSPACE/release.keystore" -storepass Jagatpal@2026 -keypass Jagatpal@2026 app/build/outputs/bundle/release/app-release.aab bhakti
+        cp app/build/outputs/bundle/release/app-release.aab "$GITHUB_WORKSPACE/final_outputs/BlockBlastMaster-Production-RealAds.aab"
 
     - name: Upload Test APK
       uses: actions/upload-artifact@v4
