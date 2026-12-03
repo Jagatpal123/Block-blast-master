@@ -47,7 +47,7 @@ jobs:
         npx cap add android || true
         npx cap sync android
 
-    - name: Configure Target SDK 36, Dynamic Version, AdMob & Icons
+    - name: Configure Target SDK 36, Dynamic Version, AdMob & Real logo.png Icons
       run: |
         sed -i "s/applicationId .*/applicationId \"$APP_PACKAGE_NAME\"/" android/app/build.gradle
         sed -i "s/versionCode .*/versionCode $APP_VERSION_CODE/" android/app/build.gradle
@@ -76,9 +76,9 @@ jobs:
           sed -i '/<\/application>/i \        <meta-data android:name="com.google.android.gms.ads.APPLICATION_ID" android:value="ca-app-pub-6302105448775587~6642195194"\/>' android/app/src/main/AndroidManifest.xml
         fi
 
-    # --- STEP A: TEST AD WALI SIGNED APK ---
     - name: Prepare, Build and Sign Test-Ad APK
       run: |
+        cp logo.png android/app/src/main/assets/public/logo.png 2>/dev/null || true
         sed -i 's/ca-app-pub-6302105448775587\/6430829245/ca-app-pub-3940256099942544\/1033173712/g' android/app/src/main/assets/public/index.html || true
         sed -i 's/ca-app-pub-6302105448775587\/7763705179/ca-app-pub-3940256099942544\/5224354917/g' android/app/src/main/assets/public/index.html || true
         sed -i 's/isRelease: true/isRelease: false/g' android/app/src/main/assets/public/index.html || true
@@ -91,14 +91,13 @@ jobs:
         $BUILD_TOOLS_DIR/zipalign -v -p 4 app/build/outputs/apk/release/app-release-unsigned.apk app/build/outputs/apk/release/app-aligned.apk
         $BUILD_TOOLS_DIR/apksigner sign --ks ../release.keystore --ks-key-alias bhakti --ks-pass pass:Jagatpal@2026 --key-pass pass:Jagatpal@2026 --out ../final_outputs/BlockBlastMaster-TestAds.apk app/build/outputs/apk/release/app-aligned.apk
 
-    # --- STEP B: PRODUCTION REAL AD WALI SIGNED AAB ---
     - name: Prepare, Build and Sign Production AAB
       run: |
+        cp ../logo.png app/src/main/assets/public/logo.png 2>/dev/null || true
         sed -i 's/ca-app-pub-3940256099942544\/1033173712/ca-app-pub-6302105448775587\/6430829245/g' android/app/src/main/assets/public/index.html || true
         sed -i 's/ca-app-pub-3940256099942544\/5224354917/ca-app-pub-6302105448775587\/7763705179/g' android/app/src/main/assets/public/index.html || true
         sed -i 's/isRelease: false/isRelease: true/g' android/app/src/main/assets/public/index.html || true
 
-        cd android
         ./gradlew clean
         ./gradlew bundleRelease
 
