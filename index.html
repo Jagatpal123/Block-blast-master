@@ -449,7 +449,6 @@
             to { transform: rotate(360deg); }
         }
 
-        /* Start Screen App Logo (logo.png) */
         .logo-wrap {
             position: relative;
             text-align: center;
@@ -548,7 +547,6 @@
         }
         .btn-3d-shop:active { transform: translateY(4px); }
 
-        /* Daily +30 Gems Button Below MARBLE SHOP */
         .btn-3d-daily {
             position: relative;
             z-index: 2;
@@ -918,7 +916,6 @@
         </button>
     </div>
 
-    <!-- Start Screen with logo.png + PLAY + MARBLE SHOP + DAILY +30 GEMS -->
     <div class="overlay active" id="start-overlay">
         <div class="sunburst"></div>
         <div class="logo-wrap">
@@ -983,7 +980,7 @@
                         <div class="ref-coin-disc">🪙</div>
                         <div style="text-align:left;">
                             <div class="ref-score-text">SCORE: <span id="lc-score">0</span></div>
-                            <div class="ref-bonus-sub" id="lc-reward-text">Reward: +20 💎</div>
+                            <div class="ref-bonus-sub" id="lc-reward-text">Reward: +10 💎</div>
                         </div>
                     </div>
                 </div>
@@ -1385,6 +1382,7 @@
         gameActive = false;
         dragging = null;
         draggingBomb = null;
+        gamesPlayedCount++;
 
         var isGrand100 = (currentLevel >= TOTAL_LEVELS);
         var titleEl = document.getElementById('lc-title');
@@ -1407,12 +1405,12 @@
                 unlockedLevel = currentLevel + 1;
                 localStorage.setItem('bb_unlocked_lvl', unlockedLevel);
             }
-            gems += 20;
+            gems += 10;
             localStorage.setItem('bb_gems', gems);
 
             titleEl.textContent = 'COMPLETE';
             subEl.textContent = 'level ' + currentLevel;
-            rewardEl.textContent = 'Reward: +20 💎 • Next Unlocked';
+            rewardEl.textContent = 'Reward: +10 💎 • Next Unlocked';
             nextBtn.style.display = 'flex';
         }
 
@@ -1434,6 +1432,9 @@
 
         setTimeout(function() {
             document.getElementById('levelcomplete-overlay').classList.add('active');
+            if (gamesPlayedCount % 2 === 0) {
+                window.GameAds.showInterstitial();
+            }
         }, 400);
     }
 
@@ -2629,7 +2630,6 @@
         });
     }
 
-    // Daily +30 Gems Button Below MARBLE SHOP on Start Screen
     document.getElementById('claim-daily-btn').onclick = function() {
         sfx.init();
         var todayKey = new Date().toISOString().slice(0, 10);
